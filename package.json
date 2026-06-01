@@ -1,0 +1,42 @@
+{
+  "name": "bmv",
+  "version": "1.0.0",
+  "description": "Bmv — AI agent orchestration project powered by Ruflo plugins",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "mcp:start": "npx ruflo@latest mcp start",
+    "mcp:init": "npx ruflo@latest init wizard",
+    "doctor": "npx @claude-flow/cli@latest doctor",
+    "status": "npx @claude-flow/cli@latest status",
+    "smoke:core": "bash plugins/ruflo-core/scripts/smoke.sh",
+    "smoke:swarm": "bash plugins/ruflo-swarm/scripts/smoke.sh",
+    "smoke:autopilot": "bash plugins/ruflo-autopilot/scripts/smoke.sh",
+    "smoke:federation": "bash plugins/ruflo-federation/scripts/smoke.sh",
+    "smoke:all": "npm run smoke:core && npm run smoke:swarm && npm run smoke:autopilot && npm run smoke:federation"
+  },
+  "dependencies": {
+    "@claude-flow/cli-core": "^3.7.0-alpha.5",
+    "@claude-flow/mcp": "^3.0.0-alpha.8",
+    "@claude-flow/neural": "^3.0.0-alpha.8",
+    "@claude-flow/shared": "^3.0.0-alpha.7",
+    "@noble/ed25519": "^2.1.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "vitest": "^1.0.0",
+    "typescript": "^5.0.0"
+  },
+  "ruflo": {
+    "plugins": [
+      "ruflo-core",
+      "ruflo-swarm",
+      "ruflo-autopilot",
+      "ruflo-federation"
+    ],
+    "marketplace": "ruvnet/ruflo"
+  },
+  "license": "MIT"
+}
