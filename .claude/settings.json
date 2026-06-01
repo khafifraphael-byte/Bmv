@@ -1,0 +1,52 @@
+{
+  "mcpServers": {
+    "ruflo": {
+      "command": "npx",
+      "args": ["ruflo@latest", "mcp", "start"],
+      "description": "Ruflo MCP server — 300+ tools across memory, agentdb, embeddings, neural, autopilot, browser, agent, swarm families"
+    }
+  },
+  "plugins": {
+    "marketplace": "ruvnet/ruflo",
+    "installed": [
+      "ruflo-core",
+      "ruflo-swarm",
+      "ruflo-autopilot",
+      "ruflo-federation"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx @claude-flow/cli@latest hooks pre-edit --file \"$CLAUDE_TOOL_INPUT_PATH\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx @claude-flow/cli@latest hooks post-edit --file \"$CLAUDE_TOOL_INPUT_PATH\" 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx @claude-flow/cli@latest hooks post-task --task-id \"$CLAUDE_SESSION_ID\" --success true 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

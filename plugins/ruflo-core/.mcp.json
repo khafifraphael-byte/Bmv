@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "ruflo": {
+      "command": "npx",
+      "args": ["@claude-flow/cli@latest", "mcp", "start"],
+      "description": "Ruflo MCP server providing 300+ tools: memory, agentdb, embeddings, hooks, aidefence, neural, autopilot, browser, agent, swarm"
+    }
+  }
+}
