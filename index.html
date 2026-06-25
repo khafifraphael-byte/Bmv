@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habitus — Rastreador de Hábitos</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ─── ONBOARDING ─────────────────────────────────────────── -->
+<div id="screen-onboarding" class="screen active">
+  <div class="onboarding-bg">
+    <div class="ob-glow ob-glow-1"></div>
+    <div class="ob-glow ob-glow-2"></div>
+  </div>
+  <div class="onboarding-inner">
+    <div class="logo-wrap">
+      <svg class="logo-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="url(#lg)" stroke-width="2.5" fill="none"/><path d="M12 20 L18 26 L28 14" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#00D4AA"/></defs></svg>
+      <span class="logo-text">Habitus</span>
+    </div>
+    <h1 class="ob-title">Transforme seus hábitos,<br/><span class="gradient-text">transforme sua vida.</span></h1>
+    <p class="ob-sub">Defina o que você quer <strong>parar</strong> ou <strong>começar</strong> a fazer. Acompanhe seu progresso com dados reais.</p>
+
+    <div class="habit-builder">
+      <div class="habit-tabs">
+        <button class="htab active" data-type="start">🚀 Quero Começar</button>
+        <button class="htab" data-type="stop">🛑 Quero Parar</button>
+      </div>
+
+      <div id="panel-start" class="habit-panel active">
+        <p class="panel-hint">Que hábito positivo você quer construir?</p>
+        <div class="quick-chips" id="chips-start">
+          <span class="chip" data-label="Exercitar diariamente">Exercitar diariamente</span>
+          <span class="chip" data-label="Meditar">Meditar</span>
+          <span class="chip" data-label="Ler 20 minutos">Ler 20 minutos</span>
+          <span class="chip" data-label="Dormir 8h">Dormir 8h</span>
+          <span class="chip" data-label="Beber 2L de água">Beber 2L de água</span>
+          <span class="chip" data-label="Sem celular ao acordar">Sem celular ao acordar</span>
+          <span class="chip" data-label="Estudar">Estudar</span>
+          <span class="chip" data-label="Alimentação saudável">Alimentação saudável</span>
+        </div>
+        <div class="add-row">
+          <input id="input-start" type="text" placeholder="Ou escreva seu próprio hábito…" maxlength="60"/>
+          <button class="btn-add" onclick="addHabitFromInput('start')">+</button>
+        </div>
+        <ul id="list-start" class="habit-list"></ul>
+      </div>
+
+      <div id="panel-stop" class="habit-panel">
+        <p class="panel-hint">Que hábito negativo você quer eliminar?</p>
+        <div class="quick-chips" id="chips-stop">
+          <span class="chip" data-label="Redes sociais excessivas">Redes sociais excessivas</span>
+          <span class="chip" data-label="Açúcar">Açúcar</span>
+          <span class="chip" data-label="Cigarro">Cigarro</span>
+          <span class="chip" data-label="Procrastinar">Procrastinar</span>
+          <span class="chip" data-label="Álcool">Álcool</span>
+          <span class="chip" data-label="Fast food">Fast food</span>
+          <span class="chip" data-label="Dormir tarde">Dormir tarde</span>
+          <span class="chip" data-label="Gastar impulsivamente">Gastar impulsivamente</span>
+        </div>
+        <div class="add-row">
+          <input id="input-stop" type="text" placeholder="Ou escreva seu próprio hábito…" maxlength="60"/>
+          <button class="btn-add" onclick="addHabitFromInput('stop')">+</button>
+        </div>
+        <ul id="list-stop" class="habit-list"></ul>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btn-launch" onclick="launchDashboard()">
+      <span>Começar minha jornada</span>
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- ─── DASHBOARD ──────────────────────────────────────────── -->
+<div id="screen-dashboard" class="screen">
+  <nav class="topbar">
+    <div class="logo-wrap small">
+      <svg class="logo-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="url(#lg2)" stroke-width="2.5" fill="none"/><path d="M12 20 L18 26 L28 14" stroke="url(#lg2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><defs><linearGradient id="lg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6C63FF"/><stop offset="100%" stop-color="#00D4AA"/></defs></svg>
+      <span class="logo-text">Habitus</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showTab('hoje')">Hoje</button>
+      <button class="nav-tab" onclick="showTab('progresso')">Progresso</button>
+      <button class="nav-tab" onclick="showTab('conquistas')">Conquistas</button>
+    </div>
+    <button class="btn-icon" onclick="resetOnboarding()" title="Editar hábitos">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    </button>
+  </nav>
+
+  <!-- TAB: HOJE -->
+  <div id="tab-hoje" class="tab-content active">
+    <div class="dash-header">
+      <div>
+        <p class="date-label" id="today-label"></p>
+        <h2 class="dash-title">Seu dia, <span id="streak-headline"></span></h2>
+      </div>
+      <div class="score-ring-wrap">
+        <canvas id="score-ring" width="90" height="90"></canvas>
+        <div class="score-center">
+          <span id="score-number">0</span>
+          <small>score</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="motivation-banner" id="motivation-banner"></div>
+
+    <section class="section">
+      <h3 class="section-title">🚀 Hábitos para Construir</h3>
+      <ul id="daily-start" class="daily-list"></ul>
+    </section>
+
+    <section class="section">
+      <h3 class="section-title">🛑 Hábitos para Eliminar</h3>
+      <ul id="daily-stop" class="daily-list"></ul>
+    </section>
+
+    <button class="btn-primary btn-check" onclick="checkInDay()">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      Registrar Dia
+    </button>
+  </div>
+
+  <!-- TAB: PROGRESSO -->
+  <div id="tab-progresso" class="tab-content">
+    <div class="progress-header">
+      <h2>Seu Progresso</h2>
+      <div class="period-toggle">
+        <button class="ptog active" onclick="setPeriod(7,this)">7d</button>
+        <button class="ptog" onclick="setPeriod(14,this)">14d</button>
+        <button class="ptog" onclick="setPeriod(30,this)">30d</button>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-val" id="stat-streak">0</span>
+        <span class="stat-label">Sequência atual</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" id="stat-best">0</span>
+        <span class="stat-label">Melhor sequência</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" id="stat-total">0</span>
+        <span class="stat-label">Dias registrados</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-val" id="stat-rate">0%</span>
+        <span class="stat-label">Taxa de sucesso</span>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h4 class="chart-title">Score diário</h4>
+      <canvas id="chart-score" height="180"></canvas>
+    </div>
+
+    <div class="chart-card">
+      <h4 class="chart-title">Hábitos completados por dia</h4>
+      <canvas id="chart-habits" height="180"></canvas>
+    </div>
+
+    <div class="heatmap-card">
+      <h4 class="chart-title">Mapa de consistência</h4>
+      <div id="heatmap" class="heatmap"></div>
+    </div>
+
+    <div class="chart-card">
+      <h4 class="chart-title">Radar de Hábitos</h4>
+      <canvas id="chart-radar" height="260"></canvas>
+    </div>
+  </div>
+
+  <!-- TAB: CONQUISTAS -->
+  <div id="tab-conquistas" class="tab-content">
+    <h2 class="prog-title">Conquistas</h2>
+    <p class="prog-sub">Desbloqueie medalhas mantendo seus hábitos.</p>
+    <div id="achievements-grid" class="achievements-grid"></div>
+
+    <div class="milestones">
+      <h3 class="section-title">Próximos Marcos</h3>
+      <div id="milestones-list" class="milestones-list"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ─── CHECKIN MODAL ──────────────────────────────────────── -->
+<div id="modal-checkin" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-icon">🎯</div>
+    <h3 id="modal-title">Dia registrado!</h3>
+    <p id="modal-body"></p>
+    <div id="modal-badges" class="modal-badges"></div>
+    <button class="btn-primary" onclick="closeModal()">Continuar</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
